@@ -1,6 +1,6 @@
 cask "harf" do
-  version "1.0.1"
-  sha256 "35d3bf35b3612855bb56a55d9dcdec0d7d5562ab551ee3478875d98957d9b955"
+  version "1.1.0"
+  sha256 "a55c7b28ab50503479e7c5aef65ccb2b695fc97d837c0d76f2e936251aca9cb1"
 
   url "https://github.com/alialhawas/Harf/releases/download/v#{version}/Harf-#{version}.dmg"
   name "Harf"
@@ -41,6 +41,15 @@ cask "harf" do
 
     That keeps Gatekeeper on for everything else. Do not install this with
     --no-quarantine unless you understand what you are switching off.
+
+    To upgrade it later:
+
+      brew upgrade --cask alialhawas/harf/harf
+
+    That quits the running copy first, which it has to: Harf holds a keyboard
+    event tap, and replacing the bundle underneath it would leave it tapping
+    the keyboard with no app behind it. `harf --update` checks whether there
+    is anything to install and then runs the same command.
 
     Harf then needs two permissions, both under Privacy & Security:
 
